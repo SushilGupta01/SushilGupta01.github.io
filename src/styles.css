@@ -1,0 +1,1171 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Mona Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url("@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2") format("woff2");
+}
+
+/* ---------------------------------------------------------------- tokens */
+
+@theme {
+  --font-sans: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --color-*: initial;
+  /* One night in the mountains. `ink` is whatever text is made of, so a morning section only swaps the variables. */
+  --color-white: #fff;
+  --color-ink: #eaf4f1;
+  --color-ink-soft: #a4bbb8;
+  --color-night: #050f13;
+  --color-dusk: #0a1d23;
+  --color-slate: #143039;
+  --color-line: #29474e;
+  --color-ice: #8fdccf;
+  --color-amber: #ffcf8f;
+  --color-ember: #ff8b62;
+  --color-rhodo: #ec3a6d;
+  --color-rhodo-light: #ff8099;
+  --color-pit: #07161b;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+/* ------------------------------------------------------------------ type */
+
+/* One family, three voices. Display is wide, heavy and tight; headings are wide and calmer; reading text is
+   normal width with open leading. Tracking loosens as size falls so letters never touch. */
+
+@utility type-display {
+  font-size: clamp(3.1rem, min(9.7vw, 17svh), 12rem);
+  font-stretch: 122%;
+  font-weight: 760;
+  letter-spacing: -0.042em;
+  line-height: 0.88;
+}
+
+@utility type-title {
+  font-size: clamp(2.55rem, 6.9vw, 8.25rem);
+  font-stretch: 120%;
+  font-weight: 730;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+@utility type-chapter {
+  font-size: clamp(1.95rem, 3.65vw, 4.25rem);
+  font-stretch: 118%;
+  font-weight: 700;
+  letter-spacing: -0.036em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+@utility type-heading {
+  font-size: clamp(1.4rem, 2.15vw, 2.35rem);
+  font-stretch: 114%;
+  font-weight: 650;
+  letter-spacing: -0.024em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+@utility type-statement {
+  font-size: clamp(1.35rem, 2.5vw, 2.9rem);
+  font-stretch: 104%;
+  font-weight: 450;
+  letter-spacing: -0.024em;
+  line-height: 1.24;
+  text-wrap: pretty;
+}
+
+@utility type-lead {
+  font-size: clamp(1.1875rem, 1.6vw, 1.6rem);
+  font-weight: 430;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@utility type-body {
+  font-size: clamp(1.0625rem, 0.95rem + 0.22vw, 1.1875rem);
+  font-weight: 420;
+  letter-spacing: -0.003em;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+@utility type-small {
+  font-size: 0.9375rem;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+/* ---------------------------------------------------------------- layout */
+
+@utility wrap {
+  margin-inline: auto;
+  max-width: 120rem;
+  padding-inline: var(--gutter);
+  width: 100%;
+}
+
+@utility section {
+  padding-block: clamp(5rem, 11vw, 10.5rem);
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4vw, 5rem);
+}
+
+/* ------------------------------------------------------------------ base */
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-ink);
+    color-scheme: dark;
+    font-synthesis: none;
+    scroll-padding-top: 4.5rem;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-night);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-rhodo);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 4px;
+  }
+
+  .morning :focus-visible {
+    outline-color: #b3164a;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------ components */
+
+@layer components {
+  /* Text links: a thick underline that thins out as you reach for it. */
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+    font-weight: 560;
+    padding-bottom: 0.12em;
+    transition: background-size 0.35s var(--ease-out);
+  }
+
+  .link:hover {
+    background-size: 0 2px;
+    background-position: 100% 100%;
+  }
+
+  .link svg {
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .link:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .button {
+    --fill: var(--color-amber);
+    --on-fill: #050f13;
+    align-items: center;
+    background: linear-gradient(var(--fill), var(--fill)) 0 0 / 0 100% no-repeat var(--ground);
+    color: var(--label);
+    display: inline-flex;
+    font-weight: 580;
+    gap: 0.6rem;
+    letter-spacing: -0.01em;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.4rem;
+    transition:
+      background-size 0.45s var(--ease-out),
+      color 0.2s;
+  }
+
+  .button:hover:not(:disabled) {
+    background-size: 100% 100%;
+    color: var(--on-fill);
+  }
+
+  .button svg {
+    flex: none;
+  }
+
+  /* Titles slide up out of a mask the first time they are seen. Without JS they simply sit there. */
+  .js [data-reveal] > span {
+    clip-path: inset(0 -0.1em -0.15em);
+    display: block;
+    transition:
+      transform 0.9s var(--ease-out),
+      opacity 0.5s;
+  }
+
+  .js [data-reveal="waiting"] > span {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+
+/* --------------------------------------------------------------- terrain */
+
+@layer components {
+  .terrain {
+    position: relative;
+  }
+
+  .flat-range {
+    display: none;
+  }
+
+  html:not(.js) .flat-range,
+  [data-flat] .flat-range {
+    display: block;
+  }
+
+  .star {
+    animation: star 7s ease-in-out infinite;
+  }
+
+  .night-sky {
+    background: linear-gradient(
+      #03090d 0%,
+      #051217 34%,
+      #0b2530 58%,
+      #2a3a48 72%,
+      #6f4a56 83%,
+      #c56c59 91%,
+      #ffab74 97%,
+      #ffc48d 100%
+    );
+  }
+}
+
+@keyframes star {
+  50% {
+    opacity: 0.12;
+  }
+}
+
+/* --------------------------------------------------------------- opening */
+
+@layer components {
+  .opening-stage,
+  .opening-hero {
+    height: 100svh;
+    position: relative;
+  }
+
+  .opening-hero {
+    min-height: 34rem;
+    overflow: hidden;
+  }
+
+  /* Taller than the stage, so there is still sky when the camera looks down. */
+  .opening-sky {
+    background: linear-gradient(
+      #03090d 0%,
+      #03090d 38%,
+      #06161c 49%,
+      #0d2a35 57%,
+      #33404e 63%,
+      #7d4d59 67.5%,
+      #d3725c 72%,
+      #ffa973 76%,
+      #ffc48d 79%
+    );
+  }
+
+  .opening-headline {
+    top: clamp(5.5rem, 13svh, 8rem);
+  }
+
+  .opening-lead {
+    font-size: clamp(2rem, min(4.7vw, 8.2svh), 6rem);
+    font-stretch: 116%;
+    font-weight: 690;
+    letter-spacing: -0.034em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  /* The letters widen towards the pointer: the word pays attention. */
+  .opening-word {
+    font-kerning: none;
+    font-size: min(20.9vw, 47svh);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    white-space: nowrap;
+  }
+
+  .opening-floor {
+    background: linear-gradient(rgb(5 15 19 / 0), rgb(5 15 19 / 0.82) 55%, rgb(5 15 19 / 0.94));
+    height: 46svh;
+  }
+
+  .opening-title {
+    font-size: clamp(2.45rem, min(4.85vw, 8.8svh), 6.2rem);
+    font-stretch: 120%;
+    font-weight: 730;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+    text-wrap: balance;
+  }
+
+  .opening-story {
+    background: var(--color-night);
+    padding-block: 5rem;
+    position: relative;
+  }
+
+  .opening-stage {
+    height: auto;
+  }
+
+  /* The word comes up behind the range while the range comes up out of the ground. */
+  .js .opening-word {
+    animation: opening-rise 2.4s 0.1s var(--ease-out) both;
+  }
+
+  .js .opening-lead {
+    animation: opening-fade 1.4s 0.9s ease-out both;
+  }
+
+  .opening-slider {
+    appearance: none;
+    background:
+      linear-gradient(90deg, var(--color-ice) var(--alarm), var(--color-rhodo-light) 0) center / 100% 2px no-repeat;
+    height: 1.75rem;
+  }
+
+  .opening-slider::-webkit-slider-thumb {
+    appearance: none;
+    background: #fff;
+    height: 1.5rem;
+    width: 0.5rem;
+  }
+
+  .opening-slider::-moz-range-thumb {
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+    height: 1.5rem;
+    width: 0.5rem;
+  }
+
+  /* With scripting, enough height and no request for less motion: pin the scene and let scrolling drive it. */
+  @media (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    .js .opening {
+      height: 340svh;
+    }
+
+    .js .opening-anchor {
+      top: 176svh;
+    }
+
+    .js .opening-stage {
+      height: 100svh;
+      position: sticky;
+      top: 0;
+    }
+
+    .js .opening-story {
+      background: none;
+      inset: 0;
+      opacity: 0;
+      padding-block: 0;
+      position: absolute;
+    }
+
+    .js .opening-chart {
+      display: none;
+    }
+  }
+}
+
+/* Outside the layers so these win over utilities. Phones: both buttons on one line, and on short ones the extras (also in the menu) make way for the hills. */
+@media (max-width: 639px) {
+  .opening-headline {
+    top: 15.5svh;
+  }
+
+  .opening-actions {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+
+  .opening-actions > .button {
+    flex: 1 1 auto;
+    gap: 0.4rem;
+    justify-content: center;
+    padding-inline: 0.65rem;
+    white-space: nowrap;
+  }
+}
+
+/* Landscape phones: the introduction starts below the range, not on it. */
+@media (min-width: 640px) and (max-height: 459px) {
+  .opening-floor {
+    height: 56svh;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 720px) {
+  .opening-extra {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .opening-actions svg {
+    display: none;
+  }
+}
+
+@keyframes opening-rise {
+  from {
+    transform: translateY(70%);
+  }
+}
+
+@keyframes opening-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media print {
+  .js [data-reveal] > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* -------------------------------------------------------------- captions */
+
+@layer components {
+  /* The photo is there twice: whole at the back, and the figure alone at the front. The words go between. */
+  .photo-stage {
+    height: 100svh;
+    margin-bottom: -100svh;
+    overflow: hidden;
+    pointer-events: none;
+    position: sticky;
+    top: 0;
+  }
+
+  .photo-frame {
+    aspect-ratio: 1199 / 1280;
+    height: max(100%, 52vw);
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  .photo-back {
+    filter: saturate(0.85) brightness(0.72) contrast(1.06);
+    mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.75) 26%, #000 42%);
+  }
+
+  .photo-dusk {
+    background:
+      linear-gradient(rgb(5 15 19 / 0.9) 0, rgb(5 15 19 / 0.12) 24%, rgb(5 15 19 / 0) 60%, rgb(5 15 19 / 0.85) 100%),
+      linear-gradient(200deg, rgb(255 139 98 / 0.3), rgb(10 48 60 / 0.42) 62%);
+  }
+
+  .photo-cutout {
+    filter: brightness(0.97);
+    height: 79.7%;
+    left: 27.5%;
+    mask-image: linear-gradient(#000 74%, transparent 99%);
+    position: absolute;
+    top: 20.3%;
+    width: 48.4%;
+  }
+
+  .caption-sentence {
+    font-stretch: 118%;
+    font-weight: 740;
+    letter-spacing: -0.044em;
+    line-height: 0.98;
+  }
+
+  .caption-home .caption-sentence {
+    font-size: clamp(3.2rem, min(9.5vw, 17.6svh), 15rem);
+    max-width: 6.1em;
+    min-height: 3.92em;
+  }
+
+  .caption-home .caption-sentence[data-long] {
+    font-size: clamp(2.6rem, min(8.4vw, 13.5svh), 11rem);
+    max-width: 8em;
+    min-height: 5.34em;
+  }
+
+  /* The underline is a measurement: its length is how sure the model was of the word. */
+  .caption-word {
+    background:
+      linear-gradient(var(--color-amber), var(--color-amber)) 0 100% / calc(var(--p) * 100%) 0.055em no-repeat,
+      linear-gradient(rgb(234 244 241 / 0.22), rgb(234 244 241 / 0.22)) 0 100% / 100% 0.055em no-repeat;
+    display: inline-block;
+    letter-spacing: inherit;
+    line-height: 0.88;
+    padding-bottom: 0.09em;
+    transition: color 0.25s;
+  }
+
+  button.caption-word:hover,
+  button.caption-word[aria-pressed="true"] {
+    color: var(--color-amber);
+  }
+
+  .caption-new {
+    animation: caption-write 0.45s var(--ease-out) var(--delay) both;
+    display: inline-block;
+    line-height: 0.88;
+    padding-bottom: 0.09em;
+  }
+
+  .caption-option {
+    align-items: baseline;
+    background: linear-gradient(90deg, rgb(255 207 143 / 0.06), rgb(255 207 143 / 0.24)) 0 0 / calc(var(--p) * 100%) 100% no-repeat;
+    border-bottom: 1px solid var(--color-line);
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0.75rem 0.7rem;
+    text-align: left;
+    transition:
+      background-size 0.5s var(--ease-out),
+      color 0.2s,
+      padding 0.35s var(--ease-out);
+    width: 100%;
+  }
+
+  .caption-option:hover,
+  .caption-option[aria-pressed="true"] {
+    color: var(--color-amber);
+    padding-left: 1.25rem;
+  }
+
+  @media (max-width: 767px) {
+    .photo-stage {
+      height: 104vw;
+      margin-bottom: 0;
+      position: relative;
+    }
+
+    .photo-frame {
+      height: auto;
+      right: -4vw;
+      width: 108vw;
+    }
+
+    .photo-back {
+      mask-image: linear-gradient(#000 62%, transparent 99%);
+    }
+  }
+}
+
+@keyframes caption-write {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.4em);
+  }
+  to {
+    clip-path: inset(-0.2em -0.2em -0.2em -0.2em);
+  }
+}
+
+/* ------------------------------------------------------------- alumnihub */
+
+@layer components {
+  .city {
+    background: linear-gradient(var(--color-night) 0, #071a21 38%, #0d2b35 68%, #1c4149 84%, #071a20 84.05%, var(--color-night) 100%);
+  }
+
+  .role {
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    padding-block: 0.35rem;
+    transition: color 0.25s;
+  }
+
+  .role span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
+    padding-bottom: 0.18em;
+    transition: background-size 0.4s var(--ease-out);
+  }
+
+  .role:hover {
+    color: var(--color-ink);
+  }
+
+  .role:has(:checked) {
+    color: var(--color-amber);
+  }
+
+  .role:has(:checked) span {
+    background-size: 100% 3px;
+  }
+
+  .role:has(:focus-visible) {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 4px;
+  }
+
+  .skyline {
+    --pane-h: clamp(1.15rem, 2.75vw, 3rem);
+    align-items: flex-end;
+    display: flex;
+    gap: clamp(2px, 0.55vw, 0.6rem);
+  }
+
+  .tower {
+    flex: 1 1 0;
+    min-width: 0;
+    position: relative;
+  }
+
+  .tower-body {
+    background: linear-gradient(100deg, #0c242c, #06151a 62%);
+    box-shadow: inset 1px 1px 0 rgb(143 220 207 / 0.16);
+    display: grid;
+    gap: clamp(3px, 0.42vw, 0.45rem);
+    grid-template-columns: repeat(var(--cols-sm, 1), 1fr);
+    padding: clamp(5px, 0.7vw, 0.75rem) clamp(4px, 0.6vw, 0.65rem) var(--base);
+  }
+
+  .pane {
+    background: #0f2d36;
+    height: var(--pane-h);
+    position: relative;
+    transition:
+      background-color 0.25s,
+      box-shadow 0.4s;
+  }
+
+  .pane[data-lit] {
+    background: linear-gradient(#ffe6b8, #ffb765);
+    box-shadow:
+      0 0 0.5rem rgb(255 183 101 / 0.5),
+      0 0 2.2rem rgb(255 160 80 / 0.34);
+  }
+
+  .js .pane[data-lit] {
+    animation: pane-on 0.55s var(--delay) steps(1) both;
+  }
+
+  /* a curtain drawn here and there, so the lights look lived in */
+  .pane[data-lit]::after {
+    background: rgb(120 52 24 / 0.34);
+    content: "";
+    inset: 0 0 0 auto;
+    position: absolute;
+    width: calc(var(--curtain, 0) * 1%);
+  }
+
+  .pane::before {
+    background: rgb(6 21 26 / 0.7);
+    content: "";
+    inset: 0 auto 0 50%;
+    position: absolute;
+    width: 1px;
+    z-index: 1;
+  }
+
+  .pane[data-hover] {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .reflection {
+    filter: blur(3px);
+    height: clamp(5rem, 13vw, 12rem);
+    mask-image: linear-gradient(rgb(0 0 0 / 0.5), transparent 92%);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .reflection .skyline {
+    transform: scaleY(-1);
+  }
+
+  @media (min-width: 768px) {
+    .tower {
+      flex-grow: var(--cols);
+    }
+
+    .tower-body {
+      grid-template-columns: repeat(var(--cols), 1fr);
+    }
+  }
+}
+
+/* Old bulbs: a flash, a gap, then on. */
+@keyframes pane-on {
+  0% {
+    background: #0f2d36;
+    box-shadow: none;
+  }
+  35% {
+    background: #ffd9a0;
+  }
+  48% {
+    background: #20383d;
+    box-shadow: none;
+  }
+  70% {
+    background: linear-gradient(#ffe6b8, #ffb765);
+  }
+}
+
+/* ------------------------------------------------------- lower home page */
+
+@layer components {
+  /* The names open out to the full width of the page as they are scrolled into view. */
+  .company {
+    font-size: clamp(3.3rem, var(--fit), 21.2rem);
+    font-stretch: 121%;
+    font-weight: 760;
+    letter-spacing: -0.044em;
+    line-height: 0.88;
+    margin-left: -0.04em;
+    white-space: nowrap;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .company {
+        animation: company-open linear both;
+        animation-range: entry 10% cover 46%;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  .rule-line {
+    transition:
+      color 0.4s,
+      font-stretch 0.6s var(--ease-out);
+  }
+
+  div:hover > .rule-line {
+    color: var(--color-amber);
+    font-stretch: 125%;
+  }
+
+  .branch path {
+    fill: none;
+    stroke: var(--color-line);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .branch .branch-spark {
+    animation: branch-run 6s calc(var(--i) * 2s) linear infinite;
+    filter: drop-shadow(0 0 6px var(--color-ember));
+    opacity: 0;
+    stroke: #ffc79a;
+    stroke-dasharray: 7vw 300vw;
+  }
+
+  .branch-door {
+    animation: branch-door 6s calc(var(--i) * 2s) linear infinite;
+  }
+
+  /* A request for quotation runs down a wire, lighting each step on its way. */
+  .wire {
+    --run: 7s;
+    position: relative;
+  }
+
+  .wire-step {
+    padding-top: 2.6rem;
+    position: relative;
+  }
+
+  .wire-step::before {
+    background: var(--color-line);
+    content: "";
+    height: 2px;
+    inset: 0.7rem 0 auto;
+    position: absolute;
+  }
+
+  .wire-step::after {
+    animation: wire-node var(--run) calc(var(--i) * var(--run) / 6) linear infinite;
+    background: var(--color-night);
+    border: 2px solid var(--color-ink-soft);
+    border-radius: 50%;
+    content: "";
+    height: 0.9rem;
+    left: 0;
+    position: absolute;
+    top: calc(0.7rem - 0.45rem + 1px);
+    width: 0.9rem;
+  }
+
+  /* On narrow screens the wire hangs down the left side. */
+  @media (max-width: 1023px) {
+    .wire {
+      row-gap: 0;
+    }
+
+    .wire-step {
+      padding: 0 0 2rem 2.4rem;
+    }
+
+    .wire-step::before {
+      height: auto;
+      inset: 0.9rem auto -0.9rem calc(0.45rem - 1px);
+      width: 2px;
+    }
+
+    .wire-step:last-child::before {
+      display: none;
+    }
+
+    .wire-step::after {
+      top: 0.45rem;
+    }
+  }
+
+  .wire-spark {
+    animation: wire-run var(--run) linear infinite;
+    background: linear-gradient(90deg, transparent, var(--color-ember) 70%, #fff3df);
+    filter: drop-shadow(0 0 0.5rem var(--color-ember));
+    height: 2px;
+    left: 0;
+    position: absolute;
+    top: 0.7rem;
+    width: 9rem;
+    z-index: 1;
+  }
+
+  /* All skills are printed dim; a second, bright copy shows only where the lamp is. */
+  .wall {
+    position: relative;
+  }
+
+  .wall-words {
+    font-size: clamp(1.6rem, 3.95vw, 4.7rem);
+    font-stretch: 116%;
+    font-weight: 670;
+    letter-spacing: -0.034em;
+    line-height: 1.14;
+  }
+
+  .skill {
+    display: inline-block;
+    transition: color 0.4s;
+  }
+
+  .wall[data-picked] .skill {
+    color: #31515a;
+  }
+
+  .wall[data-picked] .skill[data-used] {
+    color: var(--color-amber);
+  }
+
+  .wall-lamp {
+    inset: 0;
+    mask-image: radial-gradient(circle 19rem at var(--x, -20rem) var(--y, 0), #000 28%, transparent 74%);
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .wall[data-picked] .wall-lamp {
+    display: none;
+  }
+
+  .skill-source {
+    border: 1.5px solid var(--color-line);
+    font-weight: 560;
+    min-height: 2.75rem;
+    padding: 0.45rem 1.05rem 0.55rem;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s;
+  }
+
+  .skill-source:hover {
+    border-color: var(--color-ink-soft);
+  }
+
+  .skill-source[aria-pressed="true"] {
+    background: var(--color-amber);
+    border-color: var(--color-amber);
+    color: var(--color-night);
+  }
+
+  .lane-bar {
+    background: linear-gradient(90deg, transparent, var(--lane) 38%);
+    box-shadow: 0 0 1.4rem -0.2rem var(--lane);
+  }
+
+  .lane-bar::after {
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0.9rem 0.2rem var(--lane);
+    content: "";
+    height: 7px;
+    position: absolute;
+    right: -3px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 7px;
+  }
+
+  /* Trails lengthen from their start date when the browser can tie that to scrolling. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lane-bar {
+        animation: lane-grow linear both;
+        animation-range: entry 0% entry 90%;
+        animation-timeline: view();
+        transform-origin: left;
+      }
+    }
+  }
+}
+
+@keyframes lane-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes company-open {
+  from {
+    font-stretch: 75%;
+  }
+}
+
+@keyframes branch-run {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 7vw;
+  }
+  30% {
+    opacity: 1;
+    stroke-dashoffset: -68vw;
+  }
+  31%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -68vw;
+  }
+}
+
+@keyframes branch-door {
+  0%,
+  27%,
+  62%,
+  100% {
+    color: var(--color-ink);
+  }
+  31%,
+  48% {
+    color: var(--color-amber);
+  }
+}
+
+@keyframes wire-run {
+  from {
+    transform: translateX(-9rem);
+  }
+  to {
+    transform: translateX(var(--length, 110vw));
+  }
+}
+
+@keyframes wire-node {
+  0%,
+  14%,
+  100% {
+    background: var(--color-night);
+    border-color: var(--color-ink-soft);
+    box-shadow: none;
+  }
+  2%,
+  6% {
+    background: #fff3df;
+    border-color: var(--color-amber);
+    box-shadow: 0 0 1.4rem 0.15rem var(--color-ember);
+  }
+}
+
+/* ----------------------------------------------------------- certificate */
+
+@layer components {
+  /* A sheet of paper that catches the first light, and straightens when you look at it. */
+  .certificate {
+    display: block;
+    position: relative;
+    rotate: -1.6deg;
+    transition: rotate 0.7s var(--ease-out);
+  }
+
+  .certificate::before {
+    background: radial-gradient(closest-side, rgb(255 207 143 / 0.42), transparent);
+    content: "";
+    inset: -16% -12%;
+    position: absolute;
+    z-index: -1;
+  }
+
+  .certificate img {
+    box-shadow: 0 2.5rem 4rem -1.5rem rgb(5 15 19 / 0.65);
+  }
+
+  .certificate:hover,
+  .certificate:focus-visible {
+    rotate: 0deg;
+  }
+}
+
+/* --------------------------------------------------------------- morning */
+
+@layer components {
+  /* Swapping the variables turns every component inside into its daylight version. */
+  .morning {
+    --color-ink: #0a2229;
+    --color-ink-soft: #27464c;
+    --color-night: #fff6e8;
+    --color-line: rgb(10 34 41 / 0.25);
+    --color-amber: #a3123f;
+    color: var(--color-ink);
+  }
+
+  .morning .button {
+    --on-fill: #fff6e8;
+  }
+
+  .contact-copy {
+    transition: color 0.9s 0.5s;
+  }
+
+  .contact-night {
+    background: linear-gradient(#4a4a57 0, #3c4a59 20%, #5a4c58 48%, #a55f58 64%, #d3725c 74%, #ffa973 84%);
+  }
+
+  .contact-day {
+    background: linear-gradient(rgb(96 128 146 / 0) 0%, #7a9fae 11%, #a9c5c8 24%, #dcdfcd 42%, #fbdcb4 56%, #ffc08a 67%, #ff9d6b 78%);
+    opacity: 0;
+    transition: opacity 2.6s ease-in-out;
+  }
+
+  .contact-sun {
+    background: radial-gradient(circle, #fffdf3 0 22%, rgb(255 244 208 / 0.75) 24%, rgb(255 214 150 / 0.35) 42%, transparent 70%);
+    opacity: 0;
+    transform: translate(-50%, 45%);
+    transition:
+      transform 3.4s var(--ease-out),
+      opacity 1.6s;
+  }
+
+  [data-risen] .contact-day {
+    opacity: 1;
+  }
+
+  [data-risen] .contact-sun {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .contact-email {
+    font-size: clamp(1.35rem, 8vw, 9.6rem);
+    font-stretch: 112%;
+    font-weight: 730;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+/* ---------------------------------------------------------- case studies */
+
+@layer components {
+  .scene-floor {
+    background: linear-gradient(transparent, rgb(5 15 19 / 0.88) 62%, var(--color-night));
+    height: 38%;
+    inset: auto 0 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .photo-scene {
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .photo-scene .photo-frame {
+    height: 100%;
+  }
+
+  /* keeps the menu readable where it crosses the photo */
+  .photo-scene::after {
+    background: linear-gradient(rgb(5 15 19 / 0.8), transparent);
+    content: "";
+    height: 7rem;
+    inset: 0 0 auto;
+    position: absolute;
+  }
+
+  @media (max-width: 767px) {
+    .photo-scene .photo-frame {
+      bottom: 0;
+      height: auto;
+      right: -14vw;
+      top: auto;
+      width: 128vw;
+    }
+
+    .photo-scene .photo-back {
+      mask-image: linear-gradient(transparent, #000 30%);
+    }
+  }
+}
